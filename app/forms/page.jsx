@@ -37,7 +37,7 @@ export default function FormsPage(){
     const [subMessage, setSubMessage] = useState('')
     return (
         <main className={styles.main}>
-            <h1 className={styles.header}>Testing Forms</h1>
+            <h1 data-test='form-header' className={styles.header}>Testing Forms</h1>
             <ItemsAccordion items={items} />
             <TextField 
             className={styles.input} 
@@ -45,8 +45,9 @@ export default function FormsPage(){
             variant="filled" 
             value={inputValue}
             onChange={e => setInputValue(e.target.value)}
+            data-test="subscribe-input"
             />
-            <Button onClick={() => {
+            <Button data-test='subscribe-button' onClick={() => {
                 if (!inputValue.includes('.com') ){
                     setSubMessage(`Invalid email: ${inputValue}!`)
                 } else if (inputValue.length){

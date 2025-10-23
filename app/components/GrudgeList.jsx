@@ -47,13 +47,14 @@ export default function GrudgeList(){
             variant="filled" 
             value={inputValue}
             onChange={e => setInputValue(e.target.value)}
-            style={{backgroundColor: 'white'}}
+            style={{ backgroundColor: 'white' }}
+            data-test='add-input'
             />
             </div>
-            <Button onClick={addGrudge}>
+            <Button onClick={addGrudge} data-test="add-button">
                 Add Grudge
             </Button>
-            <ul style={{color: 'white', listStyleType: 'none'}}>
+            <ul style={{color: 'white', listStyleType: 'none'}} data-test='ul-data'>
                 {
                     grudges.length > 0 && (
                         grudges.map((g) => {
